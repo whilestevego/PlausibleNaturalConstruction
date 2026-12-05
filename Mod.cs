@@ -231,6 +231,12 @@ namespace PlausibleNaturalConstruction
             def.AudioSize = "small";
             def.BaseTimeUntilRepair = -1f;
             def.SceneLayer = Grid.SceneLayer.TileMain;
+            def.isKAnimTile = true;
+            def.BlockTileAtlas = Assets.GetTextureAtlas("tiles_solid");
+            def.BlockTilePlaceAtlas = Assets.GetTextureAtlas("tiles_solid_place");
+            def.BlockTileMaterial = Assets.GetMaterial("tiles_solid");
+            def.DecorBlockTileInfo = Assets.GetBlockTileDecorInfo("tiles_solid_tops_info");
+            def.DecorPlaceBlockTileInfo = Assets.GetBlockTileDecorInfo("tiles_solid_tops_place_info");
             def.DragBuild = true;
             return def;
         }
@@ -239,6 +245,7 @@ namespace PlausibleNaturalConstruction
         {
             GeneratedBuildings.MakeBuildingAlwaysOperational(go);
             BuildingConfigManager.Instance.IgnoreDefaultKComponent(typeof(RequiresFoundation), prefab_tag);
+            go.AddOrGet<KAnimGridTileVisualizer>().blockTileConnectorID = TileConfig.BlockTileConnectorID;
         }
 
         public override void DoPostConfigureComplete(GameObject go)
